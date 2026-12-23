@@ -1,0 +1,26 @@
+/* FinLens animations. Load after components.css */
+
+/* Indeterminate progress bar (no real percentage available from backend) */
+.progress {
+  width: 100%;
+  max-width: 320px;
+  height: 6px;
+  overflow: hidden;
+  background: var(--accent-soft);
+  border-radius: 999px;
+}
+.progress__bar {
+  width: 40%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  animation: slide 1.2s ease-in-out infinite;
+}
+@keyframes slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress__bar, .spinner { animation-duration: 3s; }
+}
