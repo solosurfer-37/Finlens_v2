@@ -23,3 +23,8 @@
   font-size: 1.75rem;
   color: var(--accent);
 }
+
+/* Standard app page (after login) */
+.page { padding-top: var(--space-6); padding-bottom: var(--space-7); }
+.page-header { margin-bottom: var(--space-5); }
+.state-box { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-5) 0; color: var(--text-muted); }

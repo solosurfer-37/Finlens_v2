@@ -1,0 +1,14 @@
+/* FinLens navbar. Load after layout.css */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar__brand { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.navbar__actions { display: flex; align-items: center; gap: var(--space-3); }
