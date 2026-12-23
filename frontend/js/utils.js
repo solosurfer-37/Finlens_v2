@@ -10,3 +10,17 @@ export function formatDate(value) {
     minute: "2-digit",
   });
 }
+
+const KNOWN_SEVERITIES = ["low", "medium", "high", "critical"];
+
+// Whitelist, so a backend string can never inject an arbitrary CSS class.
+export function severityClass(severity) {
+  const key = String(severity).toLowerCase();
+  return KNOWN_SEVERITIES.includes(key) ? `badge--${key}` : "";
+}
+
+// Scores may arrive as numbers or Decimal strings.
+export function formatScore(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n.toFixed(1) : "-";
+}
