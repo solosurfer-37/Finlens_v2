@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../css/navbar.css">
   <link rel="stylesheet" href="../css/tables.css">
   <link rel="stylesheet" href="../css/investigation.css">
+  <link rel="stylesheet" href="../css/graph.css">
 </head>
 <body>
   <header class="navbar">
@@ -42,6 +43,7 @@
 
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" data-tab="evidence" aria-selected="true">Evidence</button>
+        <button class="tab" role="tab" data-tab="graph" aria-selected="false">Graph</button>
         <button class="tab" role="tab" data-tab="report" aria-selected="false">AI Report</button>
       </div>
 
@@ -66,6 +68,28 @@
         </div>
       </section>
 
+            <section id="panel-graph" role="tabpanel" class="hidden">
+        <div id="graph-loading" class="state-box hidden">
+          <div class="spinner"></div>
+          <span id="graph-loading-text">Loading graph...</span>
+        </div>
+        <div id="graph-error" class="alert alert--error hidden" role="alert"></div>
+        <div id="graph-body" class="hidden">
+          <div class="graph-toolbar">
+            <label class="checkbox"><input type="checkbox" id="graph-only-flagged"> Show only suspicious activity</label>
+            <span id="graph-stats" class="form-hint"></span>
+          </div>
+          <div class="graph-legend">
+            <span>Accounts and transactions:</span>
+            <span class="badge badge--normal">normal</span>
+            <span class="badge badge--low">low</span>
+            <span class="badge badge--medium">medium</span>
+            <span class="badge badge--high">high</span>
+          </div>
+          <div id="graph-empty" class="card hidden"><p>Nothing to show for this view.</p></div>
+          <div id="graph-canvas" class="graph-canvas"></div>
+        </div>
+      </section>
       <section id="panel-report" role="tabpanel" class="hidden">
         <div id="report-loading" class="state-box hidden">
           <div class="spinner"></div>
@@ -86,6 +110,7 @@
     </div>
   </main>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.9/standalone/umd/vis-network.min.js"></script>
   <script type="module" src="../js/investigation.js"></script>
 </body>
 </html>

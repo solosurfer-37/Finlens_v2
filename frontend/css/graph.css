@@ -1,0 +1,30 @@
+/* FinLens graph tab. Load after investigation.css */
+
+.graph-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.checkbox { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 600; }
+
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.badge--normal { color: var(--text-muted); background: var(--surface-alt); }
+
+.graph-canvas {
+  height: 560px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}

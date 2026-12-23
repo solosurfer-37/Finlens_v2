@@ -3,6 +3,7 @@ import { requireAuth, goToLogin } from "./router.js";
 import { logout } from "../services/authService.js";
 import { getInvestigation, getEvidence } from "../services/investigationService.js";
 import { loadReportTab } from "./report.js";
+import { loadGraphTab } from "./graph.js";
 import { ApiError } from "./api.js";
 import { formatDate, formatScore, severityClass } from "./utils.js";
 
@@ -20,6 +21,7 @@ const logoutBtn = document.getElementById("logout-btn");
 const panels = {
   evidence: document.getElementById("panel-evidence"),
   report: document.getElementById("panel-report"),
+  graph: document.getElementById("panel-graph"),
 };
 
 const investigationId = Number(
@@ -125,6 +127,10 @@ async function selectTab(name) {
   );
   Object.entries(panels).forEach(([key, panel]) => setHidden(panel, key !== name));
 
+  if (name === "graph" && !loadedTabs.has("graph")) {
+    const ok = await loadGraphTab(investigationId);
+    if (ok) loadedTabs.add("graph");
+  }
   // Lazy: the report is only fetched the first time its tab opens.
   if (name === "report" && !loadedTabs.has("report")) {
     const ok = await loadReportTab(investigationId);
