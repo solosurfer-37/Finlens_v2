@@ -1,5 +1,5 @@
 // Login / register page logic.
-import { login, register } from "../services/authService.js";
+import { login, register, isLoggedIn } from "../services/authService.js";
 import { ApiError } from "./api.js";
 
 // Post-login landing page (list of investigations).
@@ -113,3 +113,7 @@ tabs.forEach((tab) => {
   tab.addEventListener("click", () => setMode(tab.dataset.mode));
 });
 form.addEventListener("submit", handleSubmit);
+
+// Already signed in: skip the form. An expired token is cleared by api.js on
+// the first 401 and the user lands back here without a token, so no loop.
+if (isLoggedIn()) window.location.replace(HOME_URL);
