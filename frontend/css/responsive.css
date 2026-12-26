@@ -1,0 +1,15 @@
+/* FinLens responsive rules. Load LAST so it can override other files */
+
+@media (max-width: 640px) {
+  .container { padding-left: var(--space-4); padding-right: var(--space-4); }
+  .page { padding-top: var(--space-5); padding-bottom: var(--space-6); }
+
+  .navbar { flex-wrap: wrap; padding: var(--space-3) var(--space-4); }
+  .navbar__actions { width: 100%; }
+  .navbar__actions .btn { flex: 1; }
+
+  .auth-card { padding: var(--space-5); }
+  .stat__value { font-size: 1.25rem; }
+  .tab { padding: var(--space-2) var(--space-3); }
+  .graph-canvas { height: 420px; }
+}
