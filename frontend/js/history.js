@@ -3,7 +3,7 @@ import { requireAuth, goToLogin } from "./router.js";
 import { logout } from "../services/authService.js";
 import { getInvestigations } from "../services/historyService.js";
 import { ApiError } from "./api.js";
-import { formatDate } from "./utils.js";
+import { formatDate, formatScore, riskLevel, severityClass } from "./utils.js";
 
 const loadingBox = document.getElementById("loading");
 const loadingText = document.getElementById("loading-text");
@@ -30,7 +30,16 @@ function buildRow(item) {
   tr.appendChild(cell(item.filename));
   tr.appendChild(cell(item.status));
   tr.appendChild(cell(String(item.total_transactions)));
-  tr.appendChild(cell(String(item.risk_score)));
+  const riskTd = document.createElement("td");
+  const level = riskLevel(item.risk_score);
+  riskTd.textContent = `${formatScore(item.risk_score)} `;
+  if (level) {
+    const riskBadge = document.createElement("span");
+    riskBadge.className = `badge ${severityClass(level)}`;
+    riskBadge.textContent = level;
+    riskTd.appendChild(riskBadge);
+  }
+  tr.appendChild(riskTd);
   tr.appendChild(cell(formatDate(item.created_at)));
 
   const actionTd = document.createElement("td");

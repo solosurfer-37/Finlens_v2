@@ -24,3 +24,13 @@ export function formatScore(value) {
   const n = Number(value);
   return Number.isFinite(n) ? n.toFixed(1) : "-";
 }
+
+// UI-only risk bands for a 0-100 score. The backend defines no bands.
+export function riskLevel(score) {
+  const n = Number(score);
+  if (!Number.isFinite(n)) return "";
+  if (n >= 75) return "critical";
+  if (n >= 50) return "high";
+  if (n >= 25) return "medium";
+  return "low";
+}

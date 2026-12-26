@@ -5,7 +5,7 @@ import { getInvestigation, getEvidence } from "../services/investigationService.
 import { loadReportTab } from "./report.js";
 import { loadGraphTab } from "./graph.js";
 import { ApiError } from "./api.js";
-import { formatDate, formatScore, severityClass } from "./utils.js";
+import { formatDate, formatScore, riskLevel, severityClass } from "./utils.js";
 
 const SEVERITY_ORDER = { critical: 4, high: 3, medium: 2, low: 1 };
 
@@ -45,7 +45,15 @@ function renderSummary(inv) {
   document.getElementById("title").textContent = inv.filename;
   document.getElementById("stat-status").textContent = inv.status;
   document.getElementById("stat-transactions").textContent = String(inv.total_transactions);
-  document.getElementById("stat-risk").textContent = formatScore(inv.risk_score);
+  const riskEl = document.getElementById("stat-risk");
+  const level = riskLevel(inv.risk_score);
+  riskEl.textContent = `${formatScore(inv.risk_score)} / 100 `;
+  if (level) {
+    const riskBadge = document.createElement("span");
+    riskBadge.className = `badge ${severityClass(level)}`;
+    riskBadge.textContent = level;
+    riskEl.appendChild(riskBadge);
+  }
   document.getElementById("stat-created").textContent = formatDate(inv.created_at);
 }
 
