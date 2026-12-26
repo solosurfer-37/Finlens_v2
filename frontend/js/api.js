@@ -53,7 +53,12 @@ async function request(path, { method = "GET", json, formData, onSlow } = {}) {
     if (err.name === "AbortError") {
       throw new ApiError("The server took too long to respond. Please try again.");
     }
-    throw new ApiError("Network error. Please check your connection.");
+    if (!navigator.onLine) {
+      throw new ApiError("You appear to be offline. Check your internet connection.");
+    }
+    throw new ApiError(
+      "Could not reach the server. It may be waking up (free tier), so wait a minute and try again."
+    );
   } finally {
     clearTimeout(timeoutId);
     if (slowId) clearTimeout(slowId);
